@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ふしぎの おはなし ぺーじ（4〜6さいむけ）</title>
   <style>
     :root {
@@ -31,15 +31,21 @@
       box-sizing: border-box;
     }
 
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;
       font-family: var(--font-kids);
       color: var(--text-main);
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       display: flex;
       justify-content: center;
       padding: 16px;
+      touch-action: manipulation;
     }
 
     .app-shell {
@@ -53,7 +59,8 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      min-height: calc(100vh - 32px);
+      height: calc(100vh - 32px);
+      height: calc(100dvh - 32px);
     }
 
     /* ヘッダー（絵本タイトル・リセット・設定） */
@@ -393,6 +400,7 @@
 
     .text-input {
       flex: 1;
+      min-width: 0;
       border: 2.5px solid #ffd180;
       border-radius: 999px;
       padding: 12px 18px;
@@ -409,6 +417,7 @@
     }
 
     .send-btn {
+      flex-shrink: 0;
       border: none;
       background: var(--secondary);
       color: #ffffff;
@@ -547,28 +556,241 @@
       cursor: pointer;
     }
 
-    @media (max-width: 560px) {
+    /* おとなの方へ（保護者向け注意書き・APIキー案内ページ） */
+    .guide-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      background: #fffcf5;
+    }
+
+    .guide-view.open {
+      display: flex;
+    }
+
+    .guide-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .guide-heading {
+      margin: 0;
+      font-size: 1.18rem;
+      color: #4a3728;
+    }
+
+    .back-btn {
+      border: 2px solid var(--secondary);
+      background: #e0f2f1;
+      color: #00695c;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: var(--font-kids);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .guide-card {
+      background: #ffffff;
+      border: 2px solid #ffe0b2;
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 12px rgba(110, 88, 65, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #d85b34;
+    }
+
+    .guide-card p,
+    .guide-card li {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    .guide-list {
+      margin: 0;
+      padding-left: 1.25em;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guide-steps {
+      margin: 0;
+      padding-left: 1.35em;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guide-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .guide-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 2px solid var(--secondary);
+      background: #ffffff;
+      color: #00695c;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: var(--font-kids);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-card {
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+    }
+
+    .api-help-box {
+      background: #fff9ea;
+      border: 1.5px solid #ffe0b2;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: #5c4632;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+      }
+      .app-shell {
+        height: 100vh;
+        height: 100dvh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
       .topbar {
-        padding: 12px 14px;
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .brand {
+        flex: 1 1 100%;
+        min-width: 0;
+        gap: 10px;
       }
       .brand-avatar {
-        width: 80px;
-        height: 80px;
-      }
-      .bot-avatar {
-        width: 48px;
-        height: 48px;
+        width: 76px;
+        height: 76px;
+        border-width: 3px;
       }
       .brand-title {
-        font-size: 1.05rem;
+        font-size: 1.08rem;
+      }
+      .brand-sub {
+        font-size: 0.78rem;
+      }
+      .top-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .icon-btn {
+        justify-content: center;
+        padding: 7px 6px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+      .guide-view {
+        padding: 14px 12px calc(16px + env(safe-area-inset-bottom));
+      }
+      .guide-card {
+        padding: 14px 16px;
+      }
+      .status-banner {
+        padding: 7px 14px;
+        font-size: 0.8rem;
+      }
+      .chat-area {
+        padding: 14px 12px;
+        gap: 14px;
+      }
+      .message-row {
+        gap: 8px;
+      }
+      .bot-avatar {
+        width: 44px;
+        height: 44px;
+        border-width: 2.5px;
+      }
+      .message-row.bot .bubble-wrap {
+        max-width: calc(100% - 52px);
+      }
+      .message-row.user .bubble-wrap {
+        max-width: 86%;
       }
       .bubble {
-        font-size: 1.1rem;
-        padding: 14px 16px;
+        font-size: 1.06rem;
+        line-height: 1.85;
+        padding: 12px 14px;
+      }
+      .input-area {
+        padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+        gap: 8px;
       }
       .mic-btn {
         width: 100%;
         justify-content: center;
+        padding: 12px 18px;
+        font-size: 1.08rem;
+      }
+      .voice-hint {
+        font-size: 0.8rem;
+      }
+      .text-row {
+        gap: 8px;
+      }
+      .text-input {
+        font-size: 16px;
+        padding: 10px 14px;
+      }
+      .send-btn {
+        padding: 10px 16px;
+        font-size: 0.98rem;
+      }
+      .modal-card {
+        padding: 18px;
+        border-radius: 20px;
       }
     }
   </style>
@@ -589,6 +811,9 @@
         <button type="button" class="icon-btn" id="resetBtn" title="さいしょから おはなしする">
           🔄 はじめから
         </button>
+        <button type="button" class="icon-btn" id="openGuideBtn" title="保護者のかたへ・APIキーの説明">
+          📖 おとなへ
+        </button>
         <button type="button" class="icon-btn" id="openSettingsBtn" title="せってい（APIキー・こえ）">
           ⚙️ せってい
         </button>
@@ -597,12 +822,74 @@
 
     <div class="status-banner" id="statusBanner">
       <span id="statusText">APIキーを せっていすると おはなし できます</span>
-      <button type="button" class="link-btn" id="bannerSettingsBtn">APIキーを にゅうりょく</button>
+      <div class="banner-actions">
+        <button type="button" class="link-btn" id="bannerGuideBtn">📖 おとなの方へ</button>
+        <button type="button" class="link-btn" id="bannerSettingsBtn">🔑 APIキーを入力</button>
+      </div>
     </div>
 
     <main class="chat-area" id="chatArea" aria-live="polite"></main>
 
-    <footer class="input-area">
+    <!-- 保護者向け注意書き・APIキー案内ページ -->
+    <section class="guide-view" id="guideView" aria-label="保護者の方へのお知らせとAPIキーの案内">
+      <div class="guide-topbar">
+        <h2 class="guide-heading">📖 保護者・先生の方へ（ご注意とAPIキー案内）</h2>
+        <button type="button" class="back-btn" id="closeGuideBtn">← おはなしページに もどる</button>
+      </div>
+
+      <article class="guide-card">
+        <h3>【保護者の方へのお願い】</h3>
+        <ul class="guide-list">
+          <li>お子さまが安全に楽しく使えるよう、<strong>必ず保護者の方がそばで見守りながら一緒にお使いください</strong>。</li>
+          <li>AIは便利な道具ですが、ときどき事実と異なる答えを返すことがあります。「AIも間違えることがあるよ」と伝え、親子の会話のきっかけにしてみてください。</li>
+          <li>安全のため、お子さまの<strong>お名前・住所・園の名前・顔写真などの個人情報は入力しない</strong>ようご注意ください。</li>
+          <li>目の健康や生活リズムを守るため、「1日15分まで」「寝る前は使わない」など、ご家庭でルールを決めてお楽しみください。</li>
+          <li>もしAIの言葉でお子さまが不安になったときは、すぐに利用をやめてお話を聞いてあげてください。</li>
+        </ul>
+      </article>
+
+      <article class="guide-card">
+        <h3>🔒 データのあつかいについて</h3>
+        <ul class="guide-list">
+          <li><strong>会話は保存されません</strong>：やりとりの内容は専用サーバーには保存されず、ページを閉じたり「はじめから」を押すと消えます。</li>
+          <li><strong>AIへの送信について</strong>：お返事を作るため、入力した文章と直近の会話（最大10往復）が Google（Gemini API）へ送信されます（音声入力を使う場合はブラウザの音声認識も利用されます）。無料枠の API キーでは Google の品質向上などに使われる場合があるため、個人情報は入力しないでください。</li>
+          <li><strong>APIキーの保管場所</strong>：入力した API キーはお使いのブラウザ内（<code>localStorage</code>）にのみ保存され、制作者や他の人には共有されません。</li>
+        </ul>
+      </article>
+
+      <article class="guide-card">
+        <h3>🔑 APIキーってなに？（はじめての準備）</h3>
+        <p>
+          <strong>APIキー</strong>とは、Google の AI（Gemini）とこのページをつなぐための<strong>「専用の合言葉（カギ）」</strong>のようなものです。このページ自体には AI の頭脳が入っていないため、最初だけ大人の方が設定する必要があります。
+        </p>
+        <p>
+          Google アカウントがあれば <strong>Google AI Studio の無料枠</strong>で 0円から発行でき、ご自身で有料設定をしない限り自動で課金されることはありません（無料枠には1日の利用回数上限があります）。
+        </p>
+        <ol class="guide-steps">
+          <li>下の「Google AI Studio をひらく」からページを開き、Google アカウントでログインします。</li>
+          <li><strong>「Create API key（APIキーを作成）」</strong>を押して、表示された英数字（<code>AIza...</code>）をコピーします。</li>
+          <li>このページの<strong>「⚙️ せってい」</strong>を開き、コピーしたキーを貼り付けて「ほぞんする」を押せば準備完了です。</li>
+        </ol>
+        <div class="guide-actions">
+          <a
+            class="guide-link-btn"
+            href="https://aistudio.google.com/apikey"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            🌐 Google AI Studio をひらく
+          </a>
+          <button type="button" class="btn-primary" id="guideToSettingsBtn">
+            ⚙️ APIキーを にゅうりょくする
+          </button>
+          <button type="button" class="back-btn" id="bottomBackBtn">
+            ← おはなしページに もどる
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <footer class="input-area" id="inputArea">
       <div class="voice-row">
         <button type="button" class="mic-btn" id="micBtn">
           🎤 おはなしする
@@ -633,6 +920,13 @@
       </div>
 
       <div class="field-group">
+        <div class="api-help-box">
+          <span><strong>APIキーとは？</strong> AI（Google Gemini）とお話をつなぐ「専用の合言葉」です。Google アカウントがあれば無料枠で発行できます。</span>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio でキーを作る ↗</a>
+            <button type="button" class="link-btn" id="settingsToGuideBtn">くわしい説明・ご注意を見る</button>
+          </div>
+        </div>
         <label class="field-label" for="apiKeyInput">Google Gemini API Key</label>
         <input
           type="password"
@@ -642,7 +936,7 @@
           autocomplete="off"
         />
         <p class="field-note">
-          Google AI Studio で取得したAPIキーを入力してください。お使いのブラウザ（<code>localStorage</code>）にのみ保存され、コード内には書き込まれません。使用モデル：<code>gemini-3.5-flash-lite</code>（temperature: 0.3）。
+          取得したキーはブラウザ内（<code>localStorage</code>）にのみ保存され、外部に共有されません。使用モデル：<code>gemini-3.5-flash-lite</code>（temperature: 0.3）。
         </p>
       </div>
 
@@ -747,6 +1041,14 @@
       let currentSpeakingBtn = null;
 
       const chatArea = document.getElementById("chatArea");
+      const inputArea = document.getElementById("inputArea");
+      const guideView = document.getElementById("guideView");
+      const openGuideBtn = document.getElementById("openGuideBtn");
+      const closeGuideBtn = document.getElementById("closeGuideBtn");
+      const bottomBackBtn = document.getElementById("bottomBackBtn");
+      const bannerGuideBtn = document.getElementById("bannerGuideBtn");
+      const guideToSettingsBtn = document.getElementById("guideToSettingsBtn");
+      const settingsToGuideBtn = document.getElementById("settingsToGuideBtn");
       const chatForm = document.getElementById("chatForm");
       const textInput = document.getElementById("textInput");
       const sendBtn = document.getElementById("sendBtn");
@@ -786,7 +1088,7 @@
       function updateStatusBanner() {
         if (!apiKey) {
           statusBanner.classList.add("warning");
-          statusText.textContent = "APIキーが まだ はいっていません（せっていから にゅうりょくしてね）";
+          statusText.textContent = "はじめての かたは「おとなの方へ」から じゅんびしてね（APIキーせってい）";
           bannerSettingsBtn.style.display = "inline";
         } else {
           statusBanner.classList.remove("warning");
@@ -1132,6 +1434,22 @@
         });
       }
 
+      function openGuide() {
+        stopSpeaking();
+        statusBanner.style.display = "none";
+        chatArea.style.display = "none";
+        inputArea.style.display = "none";
+        guideView.classList.add("open");
+        guideView.scrollTop = 0;
+      }
+
+      function closeGuide() {
+        guideView.classList.remove("open");
+        statusBanner.style.display = "flex";
+        chatArea.style.display = "flex";
+        inputArea.style.display = "flex";
+      }
+
       function openSettings() {
         apiKeyInput.value = apiKey;
         autoSpeakCheckbox.checked = autoSpeak;
@@ -1142,6 +1460,22 @@
       function closeSettings() {
         settingsModal.classList.remove("open");
       }
+
+      openGuideBtn.addEventListener("click", () => {
+        if (guideView.classList.contains("open")) {
+          closeGuide();
+        } else {
+          openGuide();
+        }
+      });
+      bannerGuideBtn.addEventListener("click", openGuide);
+      closeGuideBtn.addEventListener("click", closeGuide);
+      bottomBackBtn.addEventListener("click", closeGuide);
+      guideToSettingsBtn.addEventListener("click", openSettings);
+      settingsToGuideBtn.addEventListener("click", () => {
+        closeSettings();
+        openGuide();
+      });
 
       openSettingsBtn.addEventListener("click", openSettings);
       bannerSettingsBtn.addEventListener("click", openSettings);
@@ -1162,6 +1496,9 @@
         safeSetStorage(STORAGE_KEY_AUTOSPEAK, String(autoSpeak));
         updateStatusBanner();
         closeSettings();
+        if (apiKey) {
+          closeGuide();
+        }
       });
 
       clearKeyBtn.addEventListener("click", () => {
@@ -1172,6 +1509,7 @@
       });
 
       resetBtn.addEventListener("click", () => {
+        closeGuide();
         resetConversation(true);
       });
 
